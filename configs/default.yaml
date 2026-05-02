@@ -1,0 +1,54 @@
+# Default CauKT configuration
+# All hyperparameters are taken from the paper's "Implementation Details".
+
+seed: 42
+
+dataset:
+  name: synthetic           # one of: synthetic, assistments, ednet, junyi
+  n_students: 4000
+  n_questions: 200
+  n_concepts: 20
+  max_len: 100
+  min_len: 10
+  test_ratio: 0.10
+  val_ratio: 0.10
+
+env:
+  partition: engagement     # one of: engagement, temporal, difficulty, random
+  n_envs: 3
+
+model:
+  d_model: 128              # encoder hidden dim
+  d_proj: 64                # projection head output (zc, zs each are d_proj)
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.1
+  policy_hidden: 128
+  reward_hidden: 128
+
+train:
+  batch_size: 256
+  epochs: 50
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  grad_clip: 5.0
+  early_stop_patience: 8
+  # warm-up rep training before policy turns on
+  rep_warmup_epochs: 5
+
+loss:
+  beta_kl: 0.01             # KL weight in L_rep
+  lambda_irm: 1.0           # IRM penalty
+  lambda_inv: 0.5           # mean-invariance L_inv
+  lambda_sp: 0.1            # spurious-suppression L_sp
+  alpha_rl: 1.0             # policy weight in total loss
+
+rl:
+  gamma: 0.99
+  importance_clip_pct: 99   # percentile for self-normalized IW clipping
+  entropy_coeff: 0.01
+
+logging:
+  log_every: 50
+  ckpt_dir: ./checkpoints
+  log_dir: ./logs
